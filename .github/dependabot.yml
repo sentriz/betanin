@@ -8,15 +8,19 @@ updates:
     directory: /
     multi-ecosystem-group: all
     patterns: ["*"]
+    labels: [dependencies]
   - package-ecosystem: github-actions
     directory: /
     multi-ecosystem-group: all
     patterns: ["*"]
+    labels: [dependencies]
   - package-ecosystem: npm
     directory: /betanin_client
     multi-ecosystem-group: all
     patterns: ["*"]
+    labels: [dependencies]
   - package-ecosystem: uv
     directory: /
     multi-ecosystem-group: all
     patterns: ["*"]
+    labels: [dependencies]
