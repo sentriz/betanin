@@ -26,8 +26,8 @@
   "devDependencies": {
     "@vitejs/plugin-vue2": "^2.3.3",
     "@prettier/plugin-pug": "^3.4.2",
-    "eslint": "^8.57.1",
-    "eslint-plugin-vue": "^8.7.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
     "prettier": "^3.8.1",
     "pug": "^3.0.3",
     "sass": "^1.77.0",
