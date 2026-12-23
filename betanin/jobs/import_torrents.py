@@ -91,7 +91,8 @@ def _import_torrent(torrent):
             os.close = patched_close
     PROCESSES[torrent.id] = proc
     _read_and_send_pty_out(proc, torrent)
-    exit_status = _right_exit_status(proc.exitstatus)
+    proc.wait()
+    exit_status = _right_exit_status(proc.exitstatus or proc.signalstatus)
     return exit_status
 
 
