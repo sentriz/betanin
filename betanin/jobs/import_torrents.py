@@ -1,4 +1,5 @@
 # standard library
+import codecs
 import os
 import os.path
 import shutil
@@ -54,13 +55,14 @@ def _calculate_import_path(torrent):
 
 
 def _read_and_send_pty_out(proc, torrent):
+    decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
     while True:
         try:
             data = gevent.os.tp_read(proc.fd, 65536)
         except OSError:
             break
-        text = data.decode()
-        if text.isspace():
+        text = decoder.decode(data)
+        if not text or text.isspace():
             continue
         _add_line(torrent, text)
         if any(match in text for match in NEEDS_INPUT_SNIPPETS):
